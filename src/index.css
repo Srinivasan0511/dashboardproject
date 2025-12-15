@@ -1,0 +1,3636 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #10b981;
+  --primary-hover: #059669;
+  --border-color: #e5e7eb;
+  --bg-color: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --cell-bg: #f3f4f6;
+  --cell-border: #d1d5db;
+  --selected-bg: rgba(16, 185, 129, 0.2);
+  --selected-border: #10b981;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Card Container */
+.card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 24px;
+  min-height: calc(100vh - 48px);
+}
+
+/* Header Styles */
+.page-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Tab Navigation */
+.tabs {
+  display: flex;
+  gap: 24px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--text-primary);
+}
+
+.tab.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.tab-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  color: var(--text-muted);
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.empty-description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+/* Primary Button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--card-bg);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Configure Dashboard Page */
+.configure-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: calc(100vh - 48px);
+}
+
+.configure-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.back-button:hover {
+  background: var(--cell-bg);
+  color: var(--text-primary);
+}
+
+/* Main Content Layout */
+.configure-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 200px;
+  min-width: 200px;
+  padding: 20px;
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  margin-bottom: 24px;
+}
+
+.sidebar-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.sidebar-sublabel {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+/* Dropdown */
+.dropdown {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* Widget Library Accordion */
+.widget-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.widget-category {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.widget-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--cell-bg);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.widget-category-header:hover {
+  background: var(--border-color);
+}
+
+.widget-category-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+  transition: transform 0.2s ease;
+}
+
+.widget-category.expanded .widget-category-arrow {
+  transform: rotate(90deg);
+}
+
+.widget-category-content {
+  display: none;
+  padding: 8px;
+  gap: 6px;
+  flex-direction: column;
+}
+
+.widget-category.expanded .widget-category-content {
+  display: flex;
+}
+
+.widget-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.widget-item:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: var(--selected-bg);
+}
+
+.widget-item:active {
+  cursor: grabbing;
+}
+
+.widget-item.dragging {
+  opacity: 0.5;
+}
+
+.widget-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.widget-item:hover .widget-icon {
+  color: var(--primary-color);
+}
+
+/* Grid Canvas */
+.grid-container {
+  flex: 1;
+  padding: 20px;
+  overflow: auto;
+  background: var(--card-bg);
+}
+
+.grid-canvas {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  user-select: none;
+}
+
+.grid-cell {
+  aspect-ratio: 2.5 / 1;
+  background: var(--cell-bg);
+  border: 1px solid var(--cell-border);
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.grid-cell:hover {
+  background: var(--border-color);
+}
+
+.grid-cell.selecting {
+  background: var(--selected-bg);
+  border-color: var(--selected-border);
+}
+
+.grid-cell.selected {
+  background: var(--selected-bg);
+  border-color: var(--selected-border);
+}
+
+.grid-cell.drop-target {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: var(--primary-color);
+  border-style: dashed;
+}
+
+/* Widget Card Styles */
+.widget-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: grab;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 10;
+}
+
+.widget-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.widget-card.hovered {
+  border-color: var(--primary-color);
+}
+
+.widget-card.dragging {
+  opacity: 0.6;
+  cursor: grabbing;
+}
+
+.widget-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.widget-card-title {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.widget-card-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.widget-action-btn {
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.widget-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.widget-action-btn.delete-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.widget-action-btn.settings-btn:hover {
+  color: var(--primary-color);
+  background: var(--selected-bg);
+}
+
+.widget-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.widget-card-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.widget-add-btn {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.widget-add-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.widget-add-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: var(--selected-bg);
+}
+
+/* Footer */
+.configure-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-cancel {
+  padding: 8px 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background: var(--cell-bg);
+  color: var(--text-primary);
+}
+
+.btn-save {
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-save:hover {
+  background: var(--primary-hover);
+}
+
+/* Selection Box (for visual feedback during drag) */
+.selection-overlay {
+  position: fixed;
+  background: rgba(16, 185, 129, 0.1);
+  border: 2px dashed var(--primary-color);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ===== DRAWER STYLES ===== */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer {
+  background: var(--card-bg);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  animation: slideInRight 0.25s ease-out;
+}
+
+.drawer-right {
+  width: 380px;
+  max-width: 90vw;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.drawer-close-btn {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawer-close-btn:hover {
+  background: var(--cell-bg);
+  color: var(--text-primary);
+}
+
+.drawer-close-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.drawer-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ===== FORM STYLES ===== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.form-section {
+  margin-top: 20px;
+  margin-bottom: 16px;
+}
+
+.form-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
+}
+
+/* ===== TAB NAVIGATION IN DRAWER ===== */
+.tab-navigation {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab-button {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  bottom: -1px;
+}
+
+.tab-button:hover {
+  color: var(--text-primary);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.tab-button.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+
+/* Delete and Settings Button Colors */
+.widget-action-btn.delete-btn {
+  color: #ef4444;
+}
+
+.widget-action-btn.settings-btn {
+  color: var(--primary-color);
+}
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 14px 0;
+  background: #d1f4e0;
+  color: #1a1a1a;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: slideInFromRight 0.3s ease-out;
+  max-width: 400px;
+  min-width: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+.toast-success {
+  background: #d1f4e0;
+}
+
+.toast-success::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  background: #10b981;
+}
+
+.toast-error {
+  background: #fee2e2;
+}
+
+.toast-error::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  background: #ef4444;
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast-icon {
+  width: 48px;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.toast-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: white;
+}
+
+.toast-message {
+  font-size: 14px;
+  font-weight: 400;
+  flex: 1;
+  color: #1a1a1a;
+  line-height: 1.5;
+  padding-left: 4px;
+}
+
+.toast-close {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  opacity: 0.6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.toast-close:hover {
+  opacity: 1;
+}
+
+.toast-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* ===== DELETE CONFIRMATION MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  min-width: 400px;
+  max-width: 90vw;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.modal-close-btn {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close-btn:hover {
+  background: var(--cell-bg);
+  color: var(--text-primary);
+}
+
+.modal-close-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-body p {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.modal-body strong {
+  font-weight: 600;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-delete {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+  background: var(--primary-hover);
+}
+
+/* ===== ORDER TABLE STYLES ===== */
+.table-empty-icon {
+  color: var(--text-muted);
+}
+
+.btn-create-order {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-create-order:hover {
+  background: var(--primary-hover);
+}
+
+.btn-create-order svg {
+  width: 18px;
+  height: 18px;
+}
+
+.order-table-container {
+  padding: 20px 24px;
+}
+
+.order-table-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  width: 200px;
+}
+
+.search-box svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.order-table thead {
+  background: var(--cell-bg);
+}
+
+.order-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-table td {
+  padding: 12px 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-table tbody tr:hover {
+  background: var(--cell-bg);
+}
+
+.action-cell {
+  position: relative;
+  width: 40px;
+}
+
+.action-menu-btn {
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.action-menu-btn:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.action-menu-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.action-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.action-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.action-dropdown button:hover {
+  background: var(--cell-bg);
+}
+
+.action-dropdown button svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-secondary);
+}
+
+/* ===== ORDER MODAL STYLES ===== */
+.order-modal {
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  width: 600px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.order-modal .modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.order-modal .form-section {
+  margin-bottom: 24px;
+}
+
+.order-modal .form-section:last-child {
+  margin-bottom: 0;
+}
+
+.order-modal .form-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.order-modal .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.order-modal .form-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.order-modal .form-row .form-group {
+  margin-bottom: 0;
+}
+
+.floating-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.order-modal .form-input,
+.order-modal .form-select {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.order-modal .form-input:focus,
+.order-modal .form-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.form-error {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+.form-error::placeholder {
+  color: #ef4444;
+}
+
+.error-text {
+  display: block;
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 4px;
+}
+
+.btn-submit {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: var(--primary-hover);
+}
+
+/* ===== DASHBOARD VIEW STYLES ===== */
+.dashboard-view {
+  padding: 20px;
+}
+
+.dashboard-view-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.btn-configure-dashboard {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--card-bg);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-configure-dashboard:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(80px, auto);
+  gap: 4px;
+}
+
+.dashboard-widget-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  min-height: 150px;
+}
+
+.dashboard-widget-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-widget-card .widget-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.dashboard-widget-card .widget-card-title {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.dashboard-widget-card .widget-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 120px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dashboard-widget-card .widget-card-body>* {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ===== RESPONSIVE DASHBOARD GRID ===== */
+
+/* Tablet: 8-column grid (screens between 768px and 1199px) */
+@media screen and (max-width: 1199px) and (min-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .grid-canvas {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/* Mobile: 4-column grid (screens below 768px) */
+@media screen and (max-width: 767px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-canvas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Adjust dashboard view padding for mobile */
+  .dashboard-view {
+    padding: 12px;
+  }
+
+  /* Adjust card margins for mobile */
+  .card {
+    margin: 12px;
+  }
+
+  /* Make configure button smaller on mobile */
+  .btn-configure-dashboard {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+
+/* ===================================
+   MOBILE RESPONSIVE STYLES
+   =================================== */
+
+/* Base/Desktop styles (1200px and above) - 12 column grid */
+.dashboard-grid,
+.grid-canvas {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  padding: 20px;
+}
+
+.dashboard-view {
+  padding: 20px;
+}
+
+.card {
+  margin: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+.btn-configure-dashboard,
+.btn-primary {
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* ===================================
+   TABLET: 8-column grid (768px - 1199px)
+   =================================== */
+@media screen and (max-width: 1199px) and (min-width: 768px) {
+
+  .dashboard-grid,
+  .grid-canvas {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .dashboard-view {
+    padding: 16px;
+  }
+
+  .card {
+    margin: 14px;
+    padding: 14px;
+  }
+
+  /* Adjust typography for tablet */
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  h4 {
+    font-size: 18px;
+  }
+
+  /* Navigation adjustments */
+  .navbar,
+  .sidebar {
+    font-size: 14px;
+  }
+
+  /* Tables */
+  table {
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+  }
+
+  /* Forms */
+  input,
+  select,
+  textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* ===================================
+   MOBILE: 4-column grid (below 768px)
+   =================================== */
+@media screen and (max-width: 767px) {
+
+  .dashboard-grid,
+  .grid-canvas {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .dashboard-view {
+    padding: 12px;
+  }
+
+  .card {
+    margin: 12px;
+    padding: 12px;
+    border-radius: 6px;
+  }
+
+  /* Typography adjustments for mobile */
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  h4 {
+    font-size: 16px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  /* Buttons */
+  .btn-configure-dashboard,
+  .btn-primary,
+  .btn-secondary {
+    font-size: 13px;
+    padding: 8px 12px;
+    width: 100%;
+    /* Full width buttons on mobile */
+    margin-bottom: 8px;
+  }
+
+  /* Button groups */
+  .btn-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-group button {
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  /* Navigation */
+  .navbar {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .navbar-brand {
+    margin-bottom: 10px;
+  }
+
+  .navbar-menu {
+    width: 100%;
+  }
+
+  .navbar-item {
+    padding: 10px;
+    text-align: center;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  /* Hamburger menu */
+  .hamburger-menu {
+    display: block;
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  /* Tables - make scrollable horizontally */
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    font-size: 12px;
+    min-width: 600px;
+    /* Prevents table from being too cramped */
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+
+  /* Forms */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    /* Prevents zoom on iOS */
+    padding: 12px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  /* Modal adjustments */
+  .modal-content {
+    width: 95%;
+    margin: 20px auto;
+    padding: 16px;
+  }
+
+  .modal-header {
+    padding: 12px;
+  }
+
+  .modal-body {
+    padding: 12px;
+  }
+
+  .modal-footer {
+    padding: 12px;
+    flex-direction: column;
+  }
+
+  .modal-footer button {
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  /* Grid items - full width on mobile */
+  .grid-item {
+    grid-column: span 4;
+    /* Full width on 4-column grid */
+  }
+
+  /* Cards stack vertically */
+  .card-container {
+    flex-direction: column;
+  }
+
+  /* Images responsive */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Charts */
+  .chart-container {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Hide/show elements */
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .show-mobile {
+    display: block !important;
+  }
+
+  /* Spacing utilities */
+  .mt-mobile {
+    margin-top: 12px;
+  }
+
+  .mb-mobile {
+    margin-bottom: 12px;
+  }
+
+  .p-mobile {
+    padding: 12px;
+  }
+
+  /* Text alignment */
+  .text-center-mobile {
+    text-align: center;
+  }
+
+  /* Touch-friendly spacing */
+  a,
+  button {
+    min-height: 44px;
+    /* iOS recommended touch target */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Search bars */
+  .search-bar {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  /* Dropdown menus */
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+
+  /* Pagination */
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pagination button {
+    margin: 4px;
+    min-width: 40px;
+  }
+}
+
+/* ===================================
+   EXTRA SMALL MOBILE (below 480px)
+   =================================== */
+@media screen and (max-width: 479px) {
+
+  .dashboard-grid,
+  .grid-canvas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .card {
+    margin: 8px;
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  h3 {
+    font-size: 16px;
+  }
+
+  .btn-configure-dashboard,
+  .btn-primary {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+
+/* ===================================
+   LANDSCAPE ORIENTATION
+   =================================== */
+@media screen and (max-width: 767px) and (orientation: landscape) {
+  .dashboard-view {
+    padding: 8px;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY & TOUCH IMPROVEMENTS
+   =================================== */
+@media (hover: none) and (pointer: coarse) {
+
+  /* Touch device specific styles */
+  button,
+  a,
+  input,
+  select {
+    min-height: 44px;
+  }
+
+  /* Remove hover effects on touch devices */
+  .hover-effect:hover {
+    transform: none;
+  }
+}
+
+/* ===== BASE STYLES ===== */
+.order-table-container {
+  padding: 20px 24px;
+}
+
+.order-table-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  width: 200px;
+}
+
+.search-box svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.order-table thead {
+  background: var(--cell-bg);
+}
+
+.order-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-table td {
+  padding: 12px 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-table tbody tr:hover {
+  background: var(--cell-bg);
+}
+
+.action-cell {
+  position: relative;
+  width: 40px;
+}
+
+.action-menu-btn {
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.action-menu-btn:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.action-menu-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.action-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.action-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.action-dropdown button:hover {
+  background: var(--cell-bg);
+}
+
+.action-dropdown button svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-secondary);
+}
+
+/* ===== ORDER MODAL STYLES ===== */
+.order-modal {
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  width: 600px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.order-modal .modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.order-modal .form-section {
+  margin-bottom: 24px;
+}
+
+.order-modal .form-section:last-child {
+  margin-bottom: 0;
+}
+
+.order-modal .form-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.order-modal .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.order-modal .form-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.order-modal .form-row .form-group {
+  margin-bottom: 0;
+}
+
+.floating-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.order-modal .form-input,
+.order-modal .form-select {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.order-modal .form-input:focus,
+.order-modal .form-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.form-error {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+.form-error::placeholder {
+  color: #ef4444;
+}
+
+.error-text {
+  display: block;
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 4px;
+}
+
+.btn-submit {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: var(--primary-hover);
+}
+
+/* ===================================
+   TABLET RESPONSIVE (768px - 1199px)
+   =================================== */
+@media screen and (max-width: 1199px) and (min-width: 768px) {
+  .order-table-container {
+    padding: 16px 20px;
+  }
+
+  .order-table-header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    width: 180px;
+  }
+
+  .order-table {
+    font-size: 12px;
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 10px 12px;
+  }
+
+  /* Modal adjustments */
+  .order-modal {
+    width: 500px;
+  }
+
+  .order-modal .modal-body {
+    padding: 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 20px;
+  }
+
+  .order-modal .form-row {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 12px;
+  }
+}
+
+/* ===================================
+   MOBILE RESPONSIVE (below 768px)
+   =================================== */
+@media screen and (max-width: 767px) {
+  .order-table-container {
+    padding: 12px;
+  }
+
+  /* Header adjustments */
+  .order-table-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  /* Table wrapper for horizontal scroll */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -12px;
+    padding: 0 12px;
+  }
+
+  .order-table {
+    font-size: 12px;
+    min-width: 600px;
+    /* Prevents table from being too cramped */
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  /* Make action dropdown work better on mobile */
+  .action-dropdown {
+    position: fixed;
+    right: 12px;
+    left: auto;
+    min-width: 150px;
+    transform: translateY(-50%);
+  }
+
+  /* Card-based layout for mobile (alternative design) */
+  .order-table.card-view {
+    display: block;
+    min-width: auto;
+  }
+
+  .order-table.card-view thead {
+    display: none;
+  }
+
+  .order-table.card-view tbody {
+    display: block;
+  }
+
+  .order-table.card-view tr {
+    display: block;
+    margin-bottom: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .order-table.card-view td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    white-space: normal;
+  }
+
+  .order-table.card-view td:last-child {
+    border-bottom: none;
+  }
+
+  .order-table.card-view td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .order-table.card-view .action-cell {
+    justify-content: flex-end;
+    width: auto;
+  }
+
+  /* Modal adjustments for mobile */
+  .order-modal {
+    width: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .order-modal .modal-body {
+    padding: 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 20px;
+  }
+
+  .order-modal .form-section-title {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .order-modal .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-input,
+  .order-modal .form-select {
+    padding: 12px;
+    font-size: 16px;
+    /* Prevents iOS zoom */
+  }
+
+  .floating-label {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  /* Action button touch improvements */
+  .action-menu-btn {
+    width: 36px;
+    height: 36px;
+    min-height: 44px;
+    /* iOS touch target */
+  }
+
+  .action-dropdown button {
+    padding: 12px 16px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+}
+
+/* ===================================
+   EXTRA SMALL MOBILE (below 480px)
+   =================================== */
+@media screen and (max-width: 479px) {
+  .order-table-container {
+    padding: 8px;
+  }
+
+  .order-table-header {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .search-box {
+    padding: 8px 10px;
+  }
+
+  .search-box svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .search-input {
+    font-size: 13px;
+  }
+
+  .table-wrapper {
+    margin: 0 -8px;
+    padding: 0 8px;
+  }
+
+  .order-table {
+    font-size: 11px;
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 8px 10px;
+  }
+
+  /* Card view refinements */
+  .order-table.card-view tr {
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 6px;
+  }
+
+  .order-table.card-view td {
+    padding: 6px 0;
+    font-size: 12px;
+  }
+
+  .order-table.card-view td::before {
+    font-size: 10px;
+  }
+
+  /* Modal */
+  .order-modal .modal-body {
+    padding: 12px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-section-title {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 14px;
+  }
+
+  .order-modal .form-input,
+  .order-modal .form-select {
+    padding: 10px;
+  }
+
+  .btn-submit {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .action-dropdown {
+    min-width: 130px;
+  }
+}
+
+/* ===================================
+   LANDSCAPE ORIENTATION
+   =================================== */
+@media screen and (max-width: 767px) and (orientation: landscape) {
+  .order-modal {
+    max-height: 95vh;
+  }
+
+  .order-modal .modal-body {
+    padding: 12px 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 12px;
+  }
+}
+
+/* ===================================
+   UTILITY CLASSES FOR VIEW TOGGLE
+   =================================== */
+.view-toggle {
+  display: none;
+  gap: 8px;
+  padding: 4px;
+  background: var(--cell-bg);
+  border-radius: 6px;
+}
+
+.view-toggle-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.view-toggle-btn.active {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+@media screen and (max-width: 767px) {
+  .view-toggle {
+    display: flex;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY IMPROVEMENTS
+   =================================== */
+@media (hover: none) and (pointer: coarse) {
+
+  /* Touch-friendly improvements */
+  .action-menu-btn,
+  .action-dropdown button,
+  .btn-submit {
+    min-height: 44px;
+  }
+
+  .order-table tbody tr:hover {
+    background: transparent;
+  }
+
+  .order-table tbody tr:active {
+    background: var(--cell-bg);
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+@media print {
+
+  .order-table-header,
+  .action-cell,
+  .view-toggle {
+    display: none;
+  }
+
+  .order-table-container {
+    padding: 0;
+  }
+
+  .order-table {
+    font-size: 10px;
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 6px 8px;
+  }
+}
+
+/* ===== BASE STYLES ===== */
+.order-table-container {
+  padding: 20px 24px;
+}
+
+.order-table-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  width: 200px;
+}
+
+.search-box svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.order-table thead {
+  background: var(--cell-bg);
+}
+
+.order-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-table td {
+  padding: 12px 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-table tbody tr:hover {
+  background: var(--cell-bg);
+}
+
+.action-cell {
+  position: relative;
+  width: 40px;
+}
+
+.action-menu-btn {
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.action-menu-btn:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.action-menu-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.action-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.action-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.action-dropdown button:hover {
+  background: var(--cell-bg);
+}
+
+.action-dropdown button svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-secondary);
+}
+
+/* ===== ORDER MODAL STYLES ===== */
+.order-modal {
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  width: 600px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.order-modal .modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.order-modal .form-section {
+  margin-bottom: 24px;
+}
+
+.order-modal .form-section:last-child {
+  margin-bottom: 0;
+}
+
+.order-modal .form-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.order-modal .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.order-modal .form-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.order-modal .form-row .form-group {
+  margin-bottom: 0;
+}
+
+.floating-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.order-modal .form-input,
+.order-modal .form-select {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.order-modal .form-input:focus,
+.order-modal .form-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.form-error {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+.form-error::placeholder {
+  color: #ef4444;
+}
+
+.error-text {
+  display: block;
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 4px;
+}
+
+.btn-submit {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: var(--primary-hover);
+}
+
+/* ===================================
+   TABLET RESPONSIVE (768px - 1199px)
+   =================================== */
+@media screen and (max-width: 1199px) and (min-width: 768px) {
+  .order-table-container {
+    padding: 16px 20px;
+  }
+
+  .order-table-header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    width: 180px;
+  }
+
+  .order-table {
+    font-size: 12px;
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 10px 12px;
+  }
+
+  /* Modal adjustments */
+  .order-modal {
+    width: 500px;
+  }
+
+  .order-modal .modal-body {
+    padding: 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 20px;
+  }
+
+  .order-modal .form-row {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 12px;
+  }
+}
+
+/* ===================================
+   MOBILE RESPONSIVE (below 768px)
+   =================================== */
+@media screen and (max-width: 767px) {
+  .order-table-container {
+    padding: 12px;
+    overflow: visible;
+  }
+
+  /* Header adjustments */
+  .order-table-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  /* Card-based layout for mobile - NO SCROLLING */
+  .order-table {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .order-table thead {
+    display: none;
+  }
+
+  .order-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .order-table tr {
+    display: block;
+    margin-bottom: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .order-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .order-table td:last-child {
+    border-bottom: none;
+  }
+
+  .order-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    margin-right: 12px;
+  }
+
+  .order-table td::after {
+    content: '';
+    flex: 1;
+    min-width: 12px;
+  }
+
+  .order-table .action-cell {
+    justify-content: flex-end;
+    width: auto;
+  }
+
+  /* Make action dropdown work better on mobile */
+  .action-dropdown {
+    position: fixed;
+    right: 12px;
+    left: auto;
+    min-width: 150px;
+    transform: translateY(-50%);
+  }
+
+  /* Modal adjustments for mobile */
+  .order-modal {
+    width: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .order-modal .modal-body {
+    padding: 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 20px;
+  }
+
+  .order-modal .form-section-title {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .order-modal .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-input,
+  .order-modal .form-select {
+    padding: 12px;
+    font-size: 16px;
+    /* Prevents iOS zoom */
+  }
+
+  .floating-label {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  /* Action button touch improvements */
+  .action-menu-btn {
+    width: 36px;
+    height: 36px;
+    min-height: 44px;
+  }
+
+  .action-dropdown button {
+    padding: 12px 16px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+}
+
+/* ===================================
+   EXTRA SMALL MOBILE (below 480px)
+   =================================== */
+@media screen and (max-width: 479px) {
+  .order-table-container {
+    padding: 10px;
+  }
+
+  .order-table-header {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .search-box {
+    padding: 8px 10px;
+  }
+
+  .search-box svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .search-input {
+    font-size: 13px;
+  }
+
+  .order-table {
+    font-size: 11px;
+  }
+
+  .order-table tr {
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 6px;
+  }
+
+  .order-table td {
+    padding: 8px 0;
+    font-size: 12px;
+  }
+
+  .order-table td::before {
+    font-size: 10px;
+    margin-right: 10px;
+  }
+
+  /* Modal */
+  .order-modal .modal-body {
+    padding: 12px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-section-title {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 14px;
+  }
+
+  .order-modal .form-input,
+  .order-modal .form-select {
+    padding: 10px;
+  }
+
+  .btn-submit {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .action-dropdown {
+    min-width: 130px;
+  }
+}
+
+/* ===================================
+   LANDSCAPE ORIENTATION
+   =================================== */
+@media screen and (max-width: 767px) and (orientation: landscape) {
+  .order-modal {
+    max-height: 95vh;
+  }
+
+  .order-modal .modal-body {
+    padding: 12px 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 12px;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY IMPROVEMENTS
+   =================================== */
+@media (hover: none) and (pointer: coarse) {
+
+  .action-menu-btn,
+  .action-dropdown button,
+  .btn-submit {
+    min-height: 44px;
+  }
+
+  .order-table tbody tr:hover {
+    background: transparent;
+  }
+
+  .order-table tbody tr:active {
+    background: var(--cell-bg);
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+@media print {
+
+  .order-table-header,
+  .action-cell {
+    display: none;
+  }
+
+  .order-table-container {
+    padding: 0;
+  }
+
+  .order-table {
+    font-size: 10px;
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 6px 8px;
+  }
+}
+
+/* ===== BASE STYLES ===== */
+.order-table-container {
+  padding: 20px 24px;
+}
+
+.order-table-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  width: 200px;
+}
+
+.search-box svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.order-table thead {
+  background: var(--cell-bg);
+}
+
+.order-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-table td {
+  padding: 12px 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-table tbody tr:hover {
+  background: var(--cell-bg);
+}
+
+.action-cell {
+  position: relative;
+  width: 40px;
+}
+
+.action-menu-btn {
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.action-menu-btn:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.action-menu-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.action-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.action-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.action-dropdown button:hover {
+  background: var(--cell-bg);
+}
+
+.action-dropdown button svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-secondary);
+}
+
+/* ===== ORDER MODAL STYLES ===== */
+.order-modal {
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  width: 600px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.order-modal .modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.order-modal .form-section {
+  margin-bottom: 24px;
+}
+
+.order-modal .form-section:last-child {
+  margin-bottom: 0;
+}
+
+.order-modal .form-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.order-modal .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.order-modal .form-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.order-modal .form-row .form-group {
+  margin-bottom: 0;
+}
+
+.floating-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.order-modal .form-input,
+.order-modal .form-select {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.order-modal .form-input:focus,
+.order-modal .form-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.form-error {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+.form-error::placeholder {
+  color: #ef4444;
+}
+
+.error-text {
+  display: block;
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 4px;
+}
+
+.btn-submit {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: var(--primary-hover);
+}
+
+/* ===================================
+   TABLET RESPONSIVE (768px - 1199px)
+   =================================== */
+@media screen and (max-width: 1199px) and (min-width: 768px) {
+  .order-table-container {
+    padding: 16px 20px;
+  }
+
+  .order-table-header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    width: 180px;
+  }
+
+  .order-table {
+    font-size: 12px;
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 10px 12px;
+  }
+
+  /* Modal adjustments */
+  .order-modal {
+    width: 500px;
+  }
+
+  .order-modal .modal-body {
+    padding: 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 20px;
+  }
+
+  .order-modal .form-row {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 12px;
+  }
+}
+
+/* ===================================
+   MOBILE RESPONSIVE (below 768px)
+   =================================== */
+@media screen and (max-width: 767px) {
+  .order-table-container {
+    padding: 12px;
+    overflow: visible;
+  }
+
+  /* Header adjustments */
+  .order-table-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  /* Card-based layout for mobile - NO SCROLLING */
+  .order-table {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .order-table thead {
+    display: none;
+  }
+
+  .order-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .order-table tr {
+    display: block;
+    margin-bottom: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .order-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    gap: 3px;
+    font-size: 11px;
+  }
+
+  .order-table td:last-child {
+    border-bottom: none;
+    align-items: flex-end;
+  }
+
+  .order-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .order-table .action-cell {
+    justify-content: flex-end;
+    width: auto;
+  }
+
+  /* Make action dropdown work better on mobile */
+  .action-dropdown {
+    position: fixed;
+    right: 12px;
+    left: auto;
+    min-width: 150px;
+    transform: translateY(-50%);
+  }
+
+  /* Modal adjustments for mobile */
+  .order-modal {
+    width: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .order-modal .modal-body {
+    padding: 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 20px;
+  }
+
+  .order-modal .form-section-title {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .order-modal .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-input,
+  .order-modal .form-select {
+    padding: 12px;
+    font-size: 16px;
+    /* Prevents iOS zoom */
+  }
+
+  .floating-label {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  /* Action button touch improvements */
+  .action-menu-btn {
+    width: 36px;
+    height: 36px;
+    min-height: 44px;
+  }
+
+  .action-dropdown button {
+    padding: 12px 16px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+}
+
+/* ===================================
+   EXTRA SMALL MOBILE (below 480px)
+   =================================== */
+@media screen and (max-width: 479px) {
+  .order-table-container {
+    padding: 10px;
+  }
+
+  .order-table-header {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .search-box {
+    padding: 8px 10px;
+  }
+
+  .search-box svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .search-input {
+    font-size: 13px;
+  }
+
+  .order-table {
+    font-size: 11px;
+  }
+
+  .order-table tr {
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 6px;
+  }
+
+  .order-table td {
+    padding: 8px 0;
+    font-size: 12px;
+  }
+
+  .order-table td::before {
+    font-size: 10px;
+    margin-right: 10px;
+  }
+
+  /* Modal */
+  .order-modal .modal-body {
+    padding: 12px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-section-title {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 14px;
+  }
+
+  .order-modal .form-input,
+  .order-modal .form-select {
+    padding: 10px;
+  }
+
+  .btn-submit {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .action-dropdown {
+    min-width: 130px;
+  }
+}
+
+/* ===================================
+   LANDSCAPE ORIENTATION
+   =================================== */
+@media screen and (max-width: 767px) and (orientation: landscape) {
+  .order-modal {
+    max-height: 95vh;
+  }
+
+  .order-modal .modal-body {
+    padding: 12px 16px;
+  }
+
+  .order-modal .form-section {
+    margin-bottom: 16px;
+  }
+
+  .order-modal .form-group {
+    margin-bottom: 12px;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY IMPROVEMENTS
+   =================================== */
+@media (hover: none) and (pointer: coarse) {
+
+  .action-menu-btn,
+  .action-dropdown button,
+  .btn-submit {
+    min-height: 44px;
+  }
+
+  .order-table tbody tr:hover {
+    background: transparent;
+  }
+
+  .order-table tbody tr:active {
+    background: var(--cell-bg);
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+@media print {
+
+  .order-table-header,
+  .action-cell {
+    display: none;
+  }
+
+  .order-table-container {
+    padding: 0;
+  }
+
+  .order-table {
+    font-size: 10px;
+  }
+
+  .order-table th,
+  .order-table td {
+    padding: 6px 8px;
+  }
+}
